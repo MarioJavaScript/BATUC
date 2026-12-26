@@ -1,0 +1,10 @@
+target/
+datos/
+referencias/
+.venv/
+__pycache__/
+node_modules/
+.env
+.claude/settings.local.json
+.herramientas/
+.cargo/
