@@ -1,0 +1,19 @@
+services:
+  batuc:
+    build: .
+    image: batuc
+    env_file:
+      - path: .env
+        required: false
+    environment: # mandan sobre .env: dentro del contenedor no cambian
+      BATUC_DATOS: /datos
+      BATUC_HOST: 0.0.0.0
+      BATUC_PUERTO: "8080"
+    volumes:
+      - datos:/datos
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+
+volumes:
+  datos:
