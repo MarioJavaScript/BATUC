@@ -1,0 +1,256 @@
+/*
+ * BATUC · Componentes
+ * Los de prefijo sc- vienen de SunCity 2.0.0 (compartido/componentes.css), recortados a los que se usan aquí. Los que no
+ * lo llevan son propios: cifra, píldora y nivel. Necesita tokens.css antes: aquí no hay colores escritos a mano.
+ *
+ * Todo control tiene reposo, cursor encima, foco, presionado, deshabilitado ([disabled] o aria-disabled="true") y, si
+ * aplica, cargando (aria-busy="true").
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; border-radius: var(--r-sm); }
+
+.sc-solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.sc-saltar {
+  position: absolute; left: var(--e-3); top: var(--e-3); z-index: var(--z-saltar); padding: var(--e-2) var(--e-4); border-radius: var(--r-pill);
+  background: var(--accion); color: var(--sobre-accion); font-weight: 500; text-decoration: none; transform: translateY(-200%);
+}
+.sc-saltar:focus { transform: none; }
+
+@keyframes sc-gira { to { transform: rotate(360deg); } }
+@keyframes sc-pulso { 50% { opacity: .55; } }
+@keyframes sc-sube { from { transform: translateY(100%); } }
+
+/* ── Ícono ────────────────────────────────────────────────────── */
+/* <svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#descargar"/></svg>. Toma el color del texto */
+
+.sc-icono { flex: none; display: inline-block; vertical-align: middle; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Vidrio ───────────────────────────────────────────────────── */
+/* sc-cristal, para controles cortos; con sc-cristal--lectura, más denso, para texto largo */
+
+:where(.sc-cristal) { position: relative; }
+.sc-cristal {
+  border-radius: var(--r-panel); background: var(--cristal); color: var(--texto); box-shadow: var(--cristal-luz), var(--sombra-2);
+  -webkit-backdrop-filter: var(--cristal-filtro); backdrop-filter: var(--cristal-filtro);
+}
+.sc-cristal--lectura { background: var(--cristal-lectura); }
+/* El filo: la luz entra por arriba a la izquierda y sale por abajo a la derecha */
+.sc-cristal::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; padding: 1px; border-radius: inherit; background: var(--cristal-filo); pointer-events: none;
+  mask: linear-gradient(black, black) content-box exclude, linear-gradient(black, black);
+}
+/* En celular las piezas van sobre un fondo liso: no hay nada que desenfocar, y hacerlo cuesta más de medio segundo de un teléfono.
+   Mismo aspecto, sin transparencia ni máscara: el filo es un segundo fondo que solo asoma en el borde */
+@media (max-width: 899.98px), (prefers-reduced-transparency: reduce) {
+  .sc-cristal {
+    border: 1px solid transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: linear-gradient(155deg, rgba(203, 216, 222, .10), rgba(203, 216, 222, .02) 32%) padding-box, linear-gradient(var(--pizarra-900) 0 0) padding-box, var(--cristal-filo) border-box, var(--pizarra-900);
+  }
+  .sc-cristal::before { display: none; }
+}
+
+/* ── Botón ────────────────────────────────────────────────────── */
+/* --primario (uno por vista), --secundario, --texto, --icono (exige aria-label) y --compacto */
+
+.sc-boton {
+  --sc-tinta: var(--texto);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+  min-height: var(--tactil); padding: 0 var(--e-4); border: 1px solid transparent; border-radius: var(--r-pill);
+  background: transparent; color: var(--sc-tinta); font: inherit; font-weight: 500; line-height: var(--lh-control);
+  text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none;
+  transition: background-color var(--dur) var(--curva), border-color var(--dur) var(--curva), color var(--dur) var(--curva);
+}
+.sc-boton:focus-visible { border-radius: var(--r-pill); }
+.sc-boton--primario { --sc-tinta: var(--sobre-accion); background: var(--accion); }
+.sc-boton--primario:hover { background: var(--accion-hover); }
+.sc-boton--primario:active { background: var(--accion-presion); }
+.sc-boton--secundario { border-color: var(--borde); }
+.sc-boton--secundario:hover { background: var(--superficie-2); border-color: var(--texto); }
+.sc-boton--icono { width: var(--tactil); padding: 0; }
+.sc-boton--icono:hover { background: var(--superficie-2); }
+.sc-boton:is(.sc-boton--secundario, .sc-boton--icono):active { background: var(--linea); }
+.sc-boton--compacto { min-height: 36px; padding: 0 var(--e-3); font-size: var(--t-sm); }
+@media (pointer: coarse) { .sc-boton--compacto { min-height: var(--tactil); } }
+.sc-boton:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { opacity: .45; cursor: not-allowed; }
+/* Cargando: el texto queda en su lugar, invisible, y sigue dando el nombre del botón */
+.sc-boton[aria-busy="true"] { color: transparent; cursor: progress; }
+.sc-boton[aria-busy="true"] > * { opacity: 0; }
+.sc-boton[aria-busy="true"]::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--sc-tinta); border-right-color: transparent; animation: sc-gira .8s linear infinite;
+}
+
+/* ── Campo ────────────────────────────────────────────────────── */
+/* <div class="sc-campo"><label class="sc-campo__etiqueta" for="x">Tu ciudad</label><select id="x" class="sc-campo__control">…</select></div> */
+
+.sc-campo { display: grid; gap: 6px; min-width: 0; }
+.sc-campo__etiqueta { color: var(--texto-2); font-size: var(--t-sm); font-weight: 500; }
+.sc-campo__control {
+  width: 100%; min-height: var(--tactil); padding: 0 var(--e-4); border: 1px solid var(--borde); border-radius: var(--r-pieza);
+  background: var(--superficie-campo); color: var(--texto); font: inherit; transition: border-color var(--dur) var(--curva);
+}
+.sc-campo__control:hover { border-color: var(--texto); }
+.sc-campo__control:focus-visible { outline-offset: 0; border-radius: var(--r-pieza); }
+.sc-campo__control:disabled { opacity: .45; cursor: not-allowed; }
+.sc-campo__control::placeholder { color: var(--texto-2); opacity: 1; }
+select.sc-campo__control {
+  appearance: none; padding-right: var(--e-7);
+  background-image: linear-gradient(45deg, transparent 50%, var(--texto-2) 50%), linear-gradient(135deg, var(--texto-2) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 50%, calc(100% - 17px) 50%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+select.sc-campo__control option { background: var(--pizarra-800); color: var(--texto); }
+
+/* ── Aviso ────────────────────────────────────────────────────── */
+/* Junto a lo que afecta. --amarillo y --rojo para datos viejos y errores; --grande cuando es lo primero que hay que leer.
+   <div class="sc-aviso sc-aviso--amarillo" role="status"><svg class="sc-icono">…#alerta</svg>
+     <p class="sc-aviso__titulo">…</p><p class="sc-aviso__texto">…</p><div class="sc-aviso__acciones">…</div></div> */
+
+.sc-aviso {
+  --sc-tono: var(--info); --sc-fondo: var(--superficie-2);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--e-3); padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-pieza); background: linear-gradient(var(--sc-fondo), var(--sc-fondo)), var(--pizarra-800); box-shadow: inset 0 0 0 1px var(--sc-tono);
+  color: var(--texto); font-size: var(--t-sm);
+}
+.sc-aviso > * { grid-column: 2; margin: 0; }
+.sc-aviso > .sc-icono { grid-area: 1 / 1; width: 20px; height: 20px; color: var(--sc-tono); }
+.sc-aviso__titulo { font-weight: 600; }
+.sc-aviso__texto { max-width: 62ch; text-wrap: pretty; }
+.sc-aviso__acciones { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-top: var(--e-2); }
+.sc-aviso--amarillo { --sc-tono: var(--aviso); --sc-fondo: var(--aviso-fondo); }
+.sc-aviso--rojo { --sc-tono: var(--error); --sc-fondo: var(--error-fondo); }
+.sc-aviso--grande { gap: var(--e-1) var(--e-4); padding: var(--e-4) var(--e-5) var(--e-4) var(--e-4); font-size: var(--t-base); }
+.sc-aviso--grande > .sc-icono { width: 32px; height: 32px; stroke-width: 1.75; }
+.sc-aviso--grande .sc-aviso__titulo { font-size: var(--t-xl); line-height: 1.25; }
+
+/* ── Tabla ────────────────────────────────────────────────────── */
+/* <div class="sc-tabla-marco"><table class="sc-tabla">…</table></div>. th con scope; las cifras, con clase sc-num */
+
+.sc-tabla-marco { overflow-x: auto; scrollbar-width: thin; }
+.sc-tabla { width: 100%; border-collapse: collapse; font-size: var(--t-panel); font-variant-numeric: tabular-nums; }
+.sc-tabla caption { padding-bottom: var(--e-2); text-align: left; font-weight: 500; }
+.sc-tabla :is(th, td) { padding: var(--e-2) var(--e-3) var(--e-2) 0; border-bottom: 1px solid var(--linea); text-align: left; }
+.sc-tabla thead th { color: var(--texto-2); font-size: var(--t-xs); font-weight: 500; white-space: nowrap; }
+.sc-tabla tbody th { font-weight: 500; }
+.sc-tabla .sc-num { text-align: right; }
+
+/* ── Hoja: panel lateral en pantallas anchas, hoja inferior en celular ── */
+/* <dialog class="sc-hoja sc-cristal sc-cristal--lectura" aria-labelledby="t">
+     <header class="sc-hoja__cabeza"><h2 id="t" class="sc-hoja__titulo">…</h2><button aria-label="Cerrar">…</button></header>
+     <div class="sc-hoja__cuerpo">…</div></dialog>
+   abrir(), en componentes.js, recuerda quién la abrió y le devuelve el foco */
+
+.sc-hoja {
+  position: fixed; inset: auto 0 0 0; z-index: var(--z-hoja); width: 100%; max-width: 100%; max-height: 90dvh; margin: 0; padding: 0; border: 0;
+  border-radius: var(--r-panel) var(--r-panel) 0 0; color: var(--texto); overflow: hidden;
+}
+.sc-hoja[open] { display: flex; flex-direction: column; animation: sc-sube var(--dur-entrada) var(--curva) both; }
+.sc-hoja::backdrop { background: var(--velo); }
+.sc-hoja__cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--e-3); padding: var(--e-5) var(--e-4) var(--e-3) var(--e-5); }
+.sc-hoja__titulo { margin: 0; font-size: var(--t-titulo-m); line-height: 1.05; overflow-wrap: anywhere; }
+.sc-hoja__titulo:focus { outline: none; }
+/* Con posición propia, lo que va fuera de la vista se queda adentro: si no, buscar en la página puede correr la hoja y esconder el botón de cerrar */
+.sc-hoja__cuerpo { position: relative; flex: 1; overflow-y: auto; padding: 0 var(--e-5) var(--e-6); overscroll-behavior: contain; scrollbar-width: thin; }
+
+/* ── Esqueleto: la forma de lo que viene ──────────────────────── */
+/* El contenedor que espera lleva aria-busy="true"; el esqueleto, aria-hidden="true" */
+
+.sc-esqueleto { display: block; height: 1em; border-radius: var(--r-sm); background: var(--superficie-2); animation: sc-pulso 1.6s ease-in-out infinite; }
+
+/* ── Vacío: qué falta y qué hacer ─────────────────────────────── */
+
+.sc-vacio { display: grid; justify-items: start; gap: var(--e-2); padding: var(--e-5); border: 1px dashed var(--borde); border-radius: var(--r-pieza); color: var(--texto-2); }
+.sc-vacio > * { margin: 0; max-width: 52ch; }
+.sc-vacio__titulo { color: var(--texto); font-weight: 500; }
+
+/* ── Leyenda: la muestra es igual al dibujo ───────────────────── */
+/* <ul class="sc-leyenda"><li><i class="sc-muestra sc-muestra--agua"></i>Agua</li>…</ul> */
+
+.sc-leyenda { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); margin: 0; padding: 0; list-style: none; color: var(--texto-2); font-size: var(--t-sm); }
+.sc-leyenda > li { display: inline-flex; align-items: center; gap: var(--e-2); }
+.sc-muestra { flex: none; width: 18px; height: 12px; border-radius: var(--r-xs); }
+.sc-muestra--agua { background: var(--agua); }
+.sc-muestra--falta { box-shadow: inset 0 0 0 1.5px var(--falta); }
+.sc-muestra--normal { height: 8px; border: 2px solid var(--pizarra-200); border-top: 0; border-radius: 0 0 var(--r-xs) var(--r-xs); }
+.sc-muestra--tipico { width: 2px; height: 18px; border-radius: 0; background: var(--tipico); }
+
+/* ── Barra del sitio: la marca suelta y la navegación en su pieza de vidrio ── */
+
+.sc-barra { position: absolute; inset: 0 0 auto 0; z-index: var(--z-barra); display: flex; align-items: center; gap: var(--e-5); min-height: 76px; padding: 0 var(--e-5); pointer-events: none; }
+.sc-barra > * { pointer-events: auto; }
+.sc-barra__marca { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tactil); color: var(--texto); font-size: var(--t-lg); font-stretch: 118%; font-weight: 500; text-decoration: none; }
+.sc-barra__marca svg { width: 30px; height: 30px; }
+.sc-barra__nav { display: flex; margin: 0; padding: 4px; border-radius: var(--r-pill); list-style: none; background: var(--cristal); box-shadow: inset 0 0 0 1px var(--linea); -webkit-backdrop-filter: var(--cristal-filtro); backdrop-filter: var(--cristal-filtro); }
+.sc-barra__nav a { display: inline-flex; align-items: center; min-height: var(--tactil); padding: 0 var(--e-4); border-radius: var(--r-pill); color: var(--pizarra-200); font-size: var(--t-sm); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.sc-barra__nav a:focus-visible { border-radius: var(--r-pill); }
+.sc-barra__nav a:hover { background: var(--superficie-2); color: var(--texto); }
+.sc-barra__nav a[aria-current="page"] { background: var(--superficie-2); color: var(--texto); box-shadow: inset 0 0 0 1px var(--linea); }
+
+@media (max-width: 899.98px), (prefers-reduced-transparency: reduce) {
+  .sc-barra__nav { border: 1px solid var(--linea); background: var(--pizarra-900); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* En celular caben las cuatro secciones, cada una con al menos 44 px para el dedo */
+@media (max-width: 520px) {
+  .sc-barra { justify-content: space-between; gap: 6px; }
+  .sc-barra__marca { gap: 4px; font-size: var(--t-sm); }
+  .sc-barra__marca svg { width: 26px; height: 26px; }
+  .sc-barra__nav { padding: 3px; }
+  .sc-barra__nav a { padding: 0 5.5px; font-size: var(--t-rotulo); letter-spacing: 0; word-spacing: 0; }
+}
+/* En lo más angosto queda el logo; el nombre sigue ahí para lectores de pantalla */
+@media (max-width: 359.98px) { .sc-barra__marca { gap: 0; font-size: 0; } }
+
+/* ── Cifra: el dato principal, con su unidad ──────────────────── */
+/* <p class="cifra"><span class="cifra-numero">…</span> <span class="cifra-unidad">millones de m³</span></p> */
+
+.cifra { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--e-3); margin: 0 0 0 -.02em; line-height: 1; }
+.cifra-numero { font-size: var(--t-4xl); font-stretch: 112%; font-weight: 250; letter-spacing: -.05em; }
+.cifra-unidad { color: var(--texto-2); font-size: var(--t-lg); }
+
+/* ── Píldora: el nombre de una presa sobre la escena, con su porcentaje ── */
+/* <div class="pildora"><span>Oviáchic</span><strong>…</strong></div>. data-aviso="amarillo" o "rojo", con ícono, si la lectura es vieja */
+
+.pildora {
+  display: inline-flex; align-items: center; gap: var(--e-2); padding: 5px 12px; border-radius: var(--r-pill);
+  background: var(--superficie-elevada); box-shadow: inset 0 0 0 1px var(--linea); color: var(--pizarra-200); font-size: var(--t-rotulo); line-height: 1.3; white-space: nowrap;
+}
+.pildora strong { color: var(--texto); font-weight: 600; }
+.pildora .sc-icono { width: 14px; height: 14px; }
+.pildora[data-aviso="amarillo"] .sc-icono { color: var(--aviso); }
+.pildora[data-aviso="rojo"] .sc-icono { color: var(--error); }
+
+/* ── Nivel: una presa acostada ────────────────────────────────── */
+/* Todo el contorno es su capacidad. Relleno, agua; contorno vacío, lo que falta; la raya, lo típico de la fecha. Es dibujo: va
+   con aria-hidden y las cifras se dicen en texto al lado.
+   <span class="nivel" style="--lleno: 35.9; --usual: 66.1" aria-hidden="true"></span>
+   Sin --usual no hay raya: la presa no tiene comparación. Arriba de 100% el agua sale del contorno: quien la acomoda le deja
+   libre 13% del largo a la derecha. Más allá se corta con un borde quebrado, y la cifra dice cuánto es */
+
+.nivel { position: relative; display: block; height: 12px; border-radius: var(--r-xs); box-shadow: inset 0 0 0 1.5px var(--falta); }
+.nivel::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: clamp(3px, var(--lleno) * 1%, 113%); border-radius: inherit; border-right: 2px solid var(--agua-clara);
+  background: var(--agua);
+}
+/* La raya se aclara dentro de la barra: si el agua es poquita, no la tapa */
+.nivel[style*="--usual"]::after {
+  --sale: 5px;
+  content: ""; position: absolute; left: min(var(--usual) * 1%, 113%); top: calc(-1 * var(--sale)); bottom: calc(-1 * var(--sale)); width: 2px; margin-left: -1px;
+  background: linear-gradient(var(--tipico) 0 0) top / 100% var(--sale) no-repeat, linear-gradient(var(--tipico) 0 0) bottom / 100% var(--sale) no-repeat, var(--tipico-dentro);
+}
+.nivel--sin-dato { box-shadow: none; border: 1.5px dashed var(--borde); }
+.nivel--sin-dato::before { display: none; }
+.nivel--grande { height: 36px; border-radius: var(--r-sm); }
+.nivel--grande[style*="--usual"]::after { --sale: 8px; }
+/* La zona normal es una llave debajo de la barra, con su nombre: se reconoce por la forma, no por el tono */
+.nivel-zona {
+  position: absolute; left: calc(var(--desde) * 1%); right: calc(100% - min(var(--hasta), 113) * 1%); top: calc(100% + 13px); height: 9px; min-width: 8px;
+  border: 2px solid var(--pizarra-200); border-top: 0; border-radius: 0 0 var(--r-xs) var(--r-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-esqueleto { animation: none; }
+  .sc-boton[aria-busy="true"]::after { animation-duration: 1.6s; }
+  .sc-hoja[open] { animation: none; }
+}

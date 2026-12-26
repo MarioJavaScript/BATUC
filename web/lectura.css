@@ -1,0 +1,226 @@
+/*
+ * Las páginas de lectura: método, reporte y 404. Necesita tokens.css y componentes.css antes. Sin colores escritos a mano.
+ * La base (letra, enlaces, títulos y pie) es la de compartido/escena.css, que aquí no se carga.
+ */
+
+:root { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+body {
+  display: flex; flex-direction: column; min-height: 100dvh; margin: 0; background: var(--superficie); color: var(--texto); font: var(--t-base) / var(--lh-texto) var(--familia); font-synthesis: none;
+  letter-spacing: .008em; word-spacing: .05em; -webkit-font-smoothing: antialiased;
+}
+p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+h1, h2 { margin: 0; font-stretch: 125%; font-weight: 250; letter-spacing: -.035em; word-spacing: normal; text-wrap: balance; }
+h3 { margin: 0; font-size: var(--t-xl); font-stretch: 116%; font-weight: 350; letter-spacing: -.015em; line-height: 1.25; }
+/* La misma orilla que las partes de la portada: 1320 px de ancho cuando mucho, al centro */
+.pagina, .sc-pie, .perdida > * { padding-inline: max(clamp(var(--e-4), 5vw, 80px), (100% - 1320px) / 2); }
+code { color: var(--texto); font: inherit; font-weight: 500; white-space: nowrap; }
+main { flex: 1; isolation: isolate; }
+main:focus { outline: none; }
+.sc-pie { display: grid; gap: var(--e-2); padding-block: var(--e-5); border-top: 1px solid var(--linea); color: var(--texto-2); font-size: var(--t-sm); }
+/* Con el mismo corte con que componentes.css achica la barra: con su margen de escritorio no cabe */
+@media (max-width: 520px) { .sc-barra { min-height: 60px; padding: 0 12px; } }
+
+.pagina { position: relative; padding-block: 124px 96px; }
+/* El terreno del mapa asoma arriba y se apaga antes de llegar al texto */
+.pagina::before {
+  content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 32rem;
+  background: linear-gradient(0deg, var(--superficie) 6%, transparent 62%), linear-gradient(270deg, transparent 22rem, var(--superficie) 55rem), url(/escena/terreno-ancho.webp) right -6rem top -5.5rem / 62rem auto no-repeat;
+}
+h1 { max-width: 11em; margin-left: -.04em; font-size: var(--t-3xl); line-height: .98; }
+.entrada { max-width: 46ch; margin-top: var(--e-4); font-size: var(--t-lg); line-height: 1.42; text-wrap: pretty; }
+/* El ícono de «se abre aparte» no se separa de la última palabra */
+.junto { white-space: nowrap; }
+.junto .sc-icono { width: 14px; height: 14px; margin-left: 5px; vertical-align: -1.5px; color: var(--texto-2); }
+
+/* ── Método ────────────────────────────────────────────────────── */
+
+.metodo { display: grid; grid-template-columns: 13.5rem minmax(0, 47rem); gap: 96px clamp(40px, 8vw, 128px); }
+.metodo .cabeza { grid-column: 1 / -1; }
+
+.indice { position: sticky; top: var(--e-5); align-self: start; font-size: var(--t-sm); }
+.indice p { color: var(--texto-2); }
+.indice ul { display: grid; margin: var(--e-2) calc(-1 * var(--e-3)) 0; list-style: none; }
+.indice a { display: flex; align-items: center; min-height: 38px; padding: 6px var(--e-3); border-radius: var(--r-celda); color: var(--texto-2); line-height: 1.25; text-decoration: none; }
+.indice a:hover, .indice a[aria-current="true"] { background: var(--superficie-2); color: var(--texto); }
+.indice a:focus-visible { outline-offset: -2px; border-radius: var(--r-celda); }
+
+/* Texto largo: renglones de menos de 80 caracteres y aire entre partes. Lo que lleva columnas se acomoda según el ancho del texto,
+   no el de la pantalla, porque a veces lo comparte con el índice */
+.texto { container-type: inline-size; min-width: 0; }
+.texto > section { scroll-margin-top: var(--e-5); }
+.texto > section + section { margin-top: 104px; }
+.texto h2 { margin-left: -.03em; font-size: var(--t-titulo-xl); line-height: 1.04; }
+.texto section > * + * { margin-top: var(--e-4); }
+.texto section > * + h3 { margin-top: var(--e-7); }
+.texto section > h3 + * { margin-top: var(--e-2); }
+.texto :is(p, li, dd) { max-width: 60ch; text-wrap: pretty; }
+.texto .clave { max-width: 52ch; font-size: var(--t-lg); line-height: 1.45; }
+.puntos { display: grid; gap: var(--e-2); padding-left: 1.3em; }
+.puntos ::marker { color: var(--texto-2); }
+.nota, .texto figcaption { max-width: 56ch; color: var(--texto-2); font-size: var(--t-sm); text-wrap: pretty; }
+
+.detalles > summary { display: inline-flex; align-items: center; gap: var(--e-2); min-height: var(--tactil); margin-left: -4px; padding-right: var(--e-2); color: var(--texto-2); font-size: var(--t-sm); font-weight: 500; list-style: none; cursor: pointer; }
+.detalles > summary::-webkit-details-marker { display: none; }
+.detalles > summary:hover { color: var(--texto); }
+.detalles[open] > summary .sc-icono { rotate: 180deg; }
+.detalles li { max-width: 56ch; }
+.detalles > ul { display: grid; gap: var(--e-2); padding: var(--e-1) 0 var(--e-2) 1.3em; color: var(--texto-2); font-size: var(--t-sm); font-weight: 400; }
+
+/* Un nombre y lo que quiere decir */
+.terminos > div { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2px var(--e-5); padding: var(--e-3) 0; border-top: 1px solid var(--linea); }
+.terminos dt { font-weight: 500; }
+.terminos--chicos { font-size: var(--t-sm); }
+.terminos--chicos > div { grid-template-columns: 9rem minmax(0, 1fr); padding: 6px 0; border: 0; }
+.terminos--chicos dd { color: var(--texto-2); }
+
+/* Las fuentes, en el orden en que se prefieren */
+.fuentes { list-style: none; }
+.texto .fuentes > li { display: grid; grid-template-columns: minmax(0, 1fr) 21.5rem; gap: var(--e-3) var(--e-6); max-width: none; padding: var(--e-4) 0; border-top: 1px solid var(--linea); }
+.fuentes h3 { font-size: var(--t-base); font-stretch: 100%; font-weight: 600; letter-spacing: 0; }
+.fuentes p { margin-top: var(--e-1); font-size: var(--t-panel); }
+.fuentes dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-content: start; gap: 5px var(--e-3); font-size: var(--t-sm); }
+.fuentes dt { color: var(--texto-2); }
+.fuentes dd .sc-esqueleto { margin-top: 3px; }
+.fuentes small { display: block; color: var(--texto-2); font-size: var(--t-xs); }
+
+/* Dibujos. Cada nombre va centrado en el punto del largo que señala, --x */
+.dibujo { position: relative; font-size: var(--t-sm); line-height: 1.3; }
+.dibujo b { position: absolute; left: calc(var(--x) * 1%); width: max-content; translate: -50% 0; font-weight: 500; }
+.partes { padding: 5.2rem 0 4.8rem; }
+.partes b { bottom: calc(100% - 5.2rem + 19px); max-width: 6.6rem; text-align: center; text-wrap: balance; }
+.partes b::after { content: ""; position: absolute; left: 50%; top: calc(100% + 3px); width: 1px; height: 16px; background: var(--borde); }
+.partes .abajo { bottom: auto; top: calc(100% - 4.8rem + 43px); }
+.partes .abajo::after { top: auto; bottom: calc(100% + 3px); }
+
+.misma, .ejemplo { display: grid; gap: var(--e-4); }
+.misma p { margin-bottom: 6px; font-size: var(--t-panel); }
+.misma strong { font-size: var(--t-xl); font-stretch: 112%; font-weight: 350; }
+
+.abanico { height: 16rem; margin-bottom: 2.6rem; }
+.abanico svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.abanico path { vector-effect: non-scaling-stroke; }
+.abanico-rango { fill: color-mix(in srgb, var(--agua) 22%, transparent); }
+.abanico-anios { stroke: var(--borde); }
+.abanico-fuera { stroke: var(--borde); stroke-dasharray: 2 5; }
+.abanico-plazo { stroke: var(--agua-clara); stroke-width: 4; }
+.abanico b { top: calc(100% + 8px); }
+.abanico b:first-of-type { translate: none; }
+.abanico b:is(:last-of-type, :nth-last-of-type(2)) { translate: -100% 0; }
+.abanico .arriba { top: 29.5%; margin-top: -1.6rem; }
+
+/* La prueba de la proyección, presa por presa */
+.pruebas caption { padding-top: var(--e-3); font-size: var(--t-base); }
+.pruebas thead th { white-space: normal; vertical-align: bottom; }
+.pruebas .presa { width: 10.5rem; }
+.pruebas .sc-num { width: 7.3rem; }
+.pruebas + .pruebas { margin-top: var(--e-5); }
+.pruebas tbody { border-bottom: 1px solid var(--linea); }
+.pruebas tbody :is(th, td) { padding-block: 5px; border: 0; vertical-align: top; }
+.pruebas .plazo { font-weight: 400; white-space: nowrap; }
+.pruebas .motivo { max-width: none; color: var(--texto-2); font-size: var(--t-sm); }
+
+.limites { list-style: none; }
+.texto .limites > li { max-width: none; padding: var(--e-4) max(0px, 100% - 60ch) var(--e-4) 0; border-top: 1px solid var(--linea); }
+.limites strong { display: block; font-size: var(--t-xl); font-stretch: 112%; font-weight: 350; line-height: 1.3; }
+
+.fallas { list-style: none; }
+.texto .fallas > li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 var(--e-4); max-width: none; padding: var(--e-4) 0; border-top: 1px solid var(--linea); }
+.fallas > li > * { grid-column: 2; }
+.fallas > li > .sc-icono { grid-area: 1 / 1; width: 24px; height: 24px; stroke-width: 1.75; }
+.fallas p { margin-top: var(--e-1); }
+.vivo { margin-top: var(--e-1); font-weight: 500; }
+
+@container (min-width: 37rem) {
+  .pruebas tbody tr:first-child > * { padding-top: var(--e-3); }
+  .pruebas tbody tr:last-child > * { padding-bottom: var(--e-3); }
+}
+
+/* Aquí el texto y el terreno comparten lugar: baja su luz para que los ríos no le quiten contraste */
+@media (min-width: 600px) and (max-width: 1099.98px) { .pagina::before { opacity: .4; } }
+/* En celular el terreno va arriba del título, no a un lado */
+@media (max-width: 599.98px) {
+  .pagina { padding-top: 176px; }
+  .pagina::before { height: 21rem; background: linear-gradient(0deg, var(--superficie) 8%, transparent 70%), url(/escena/terreno.webp) center top -3.5rem / max(100%, 27rem) auto no-repeat; }
+}
+
+@media (max-width: 899.98px) {
+  .pagina { padding-bottom: 64px; }
+  .metodo { grid-template-columns: minmax(0, 1fr); gap: var(--e-6); }
+  .indice { position: static; }
+  .indice ul { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+  .indice a { min-height: var(--tactil); color: var(--texto); text-decoration: underline; text-decoration-color: var(--borde); }
+  .texto > section + section { margin-top: 72px; }
+  .texto h2 { font-size: var(--t-titulo-l); }
+}
+
+@container (max-width: 36.99rem) {
+  .terminos > div, .texto .fuentes > li { grid-template-columns: minmax(0, 1fr); }
+
+  /* Cada presa es una ficha: los nombres una sola vez, a la izquierda, y los dos plazos lado a lado */
+  .pruebas, .pruebas caption { display: block; }
+  .pruebas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pruebas tbody { display: grid; grid-template-columns: minmax(0, 1fr) 5.6rem; grid-auto-flow: dense; padding: 10px 0; }
+  .pruebas tr { display: contents; }
+  .pruebas tbody tr > * { grid-column: 1; padding: 2px 0; font-size: var(--t-sm); }
+  .pruebas tbody tr:nth-child(2) > * { grid-column: 2; width: auto; text-align: right; }
+  .pruebas tbody tr:first-child > :not(.presa, .motivo) { display: flex; justify-content: space-between; gap: var(--e-2); width: auto; }
+  .pruebas tbody tr:first-child > ::before { content: attr(data-nombre); color: var(--texto-2); font-weight: 400; }
+  .pruebas tbody tr > :is(.presa, .motivo) { display: block; grid-column: 1 / -1; }
+  .pruebas tbody .presa { font-size: var(--t-base); }
+}
+
+/* ── Reporte ───────────────────────────────────────────────────── */
+
+.reporte { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: var(--e-6) clamp(40px, 6vw, 88px); align-items: start; }
+.bajar { display: grid; justify-items: start; gap: var(--e-3); margin: var(--e-6) 0; }
+.bajar > .sc-esqueleto { width: 12rem; height: var(--tactil); border-radius: var(--r-pill); }
+.bajar > .sc-esqueleto + .sc-esqueleto { width: 100%; height: 3rem; border-radius: var(--r-sm); }
+.bajar p { max-width: 48ch; text-wrap: pretty; }
+
+/* Las páginas son papel: claras sobre la noche */
+.hojas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-5); }
+.hojas > .sc-esqueleto { height: auto; aspect-ratio: 17 / 22; }
+.hoja a { position: relative; display: block; border-radius: var(--r-xs); box-shadow: var(--sombra-1); }
+.hoja a:focus-visible { outline-offset: 4px; }
+.hoja img { display: block; width: 100%; height: auto; border-radius: var(--r-xs); background: var(--luna); color: var(--pizarra-900); }
+/* Arriba del pie del papel, para no taparle el número de página */
+.hoja-ver { position: absolute; right: 6.5%; bottom: 6.5%; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 10px; border-radius: var(--r-pill); background: var(--pizarra-900); color: var(--texto); font-size: var(--t-sm); font-weight: 500; }
+.hoja a:hover .hoja-ver { background: var(--pizarra-700); }
+.hoja figcaption { margin-top: var(--e-3); color: var(--texto-2); font-size: var(--t-sm); text-wrap: pretty; }
+.hoja strong { color: var(--texto); font-weight: 500; }
+
+/* La página completa: llena la pantalla y se recorre con el dedo, la rueda o las flechas */
+.completa { inset: 0; height: 100dvh; max-height: none; border-radius: 0; background: var(--superficie); }
+.completa .sc-hoja__cabeza { align-items: center; padding: var(--e-2) var(--e-3) var(--e-2) var(--e-4); }
+.completa .sc-hoja__titulo { font-size: var(--t-xl); }
+.completa .sc-hoja__cuerpo { overflow: auto; padding: 0 var(--e-4) var(--e-4); }
+.completa .sc-hoja__cuerpo:focus-visible { outline-offset: -2px; }
+.completa img { display: block; width: 62rem; max-width: none; height: auto; margin: 0 auto; border-radius: var(--r-xs); background: var(--luna); }
+
+@media (max-width: 899.98px) {
+  .reporte { grid-template-columns: minmax(0, 1fr); }
+  .bajar { margin: var(--e-5) 0; }
+}
+@media (max-width: 559.98px) { .hojas { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── 404 ───────────────────────────────────────────────────────── */
+/* Una sola línea de orilla a orilla: el horizonte, las olas y la torre del logo. Arriba, lo que pasó; bajo el agua, el nombre */
+
+.perdida { display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
+.perdida > * { position: relative; }
+.perdida h1 { max-width: 8em; }
+.sobre { display: grid; align-items: center; padding-block: 124px 96px; }
+.sobre .sc-boton { margin-top: var(--e-5); }
+.torre { position: absolute; right: 12%; bottom: 0; z-index: -1; width: clamp(15rem, 34vw, 30rem); overflow: visible; }
+.torre path { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.torre-linea { fill: none; stroke: url(#luz); stroke-width: 3; }
+.torre-reflejo { fill: none; stroke: var(--agua-clara); stroke-width: 2; opacity: .45; }
+.bajo { display: grid; align-content: start; gap: var(--e-3); min-height: 13rem; padding-block: var(--e-7) var(--e-5); }
+.bajo p { max-width: 46ch; text-wrap: pretty; }
+/* Donde no caben lado a lado, la torre va debajo del botón y el texto, debajo de su reflejo */
+@media (max-width: 767.98px) {
+  .sobre { align-items: start; padding-block: 112px 14rem; }
+  .torre { right: 16%; }
+  .bajo { padding-top: 7rem; }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es-MX" class="tema-agua">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BATUC, el agua de las presas de Sonora</title>
+  <meta name="description" content="Cuánta agua tiene cada presa de Sonora, si es normal para la fecha y quién depende de ella. Proyecto independiente con datos de Conagua.">
+  <meta name="theme-color" content="#080c12">
+  <link rel="icon" href="/marca/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/marca/icono-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/vendor/archivo/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/compartido/tokens.css">
+  <link rel="stylesheet" href="/compartido/componentes.css">
+  <link rel="stylesheet" href="/compartido/escena.css">
+  <link rel="stylesheet" href="/estilos.css">
+  <link rel="preload" href="/api/presas" as="fetch" crossorigin>
+  <link rel="preload" href="/api/cuencas" as="fetch" crossorigin>
+  <!-- Todos los módulos del arranque a la vez, en lugar de uno tras otro -->
+  <link rel="modulepreload" href="/compartido/piezas.js"><link rel="modulepreload" href="/compartido/componentes.js"><link rel="modulepreload" href="/compartido/vista.js"><link rel="modulepreload" href="/compartido/lugar.js">
+  <link rel="modulepreload" href="/datos.js"><link rel="modulepreload" href="/frases.js"><link rel="modulepreload" href="/lista.js"><link rel="modulepreload" href="/postal.js"><link rel="modulepreload" href="/tiempo.js"><link rel="modulepreload" href="/nucleo.js">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="sc-saltar" href="#contenido">Saltar al contenido</a>
+  <header class="sc-barra">
+    <a class="sc-barra__marca" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/marca/logo.svg#torre"/></svg>BATUC</a>
+    <nav aria-label="Secciones"><ul class="sc-barra__nav">
+      <li><a href="/" aria-current="page">Presas</a></li>
+      <li><a href="/#ciudad=hermosillo">Mi ciudad</a></li>
+      <li><a href="/reporte/">Reporte</a></li>
+      <li><a href="/metodo/">Método</a></li>
+    </ul></nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <noscript><p class="sin-js">BATUC muestra cuánta agua hay en las diez presas de Sonora y si eso es normal para la fecha. Para traer los datos del día necesita JavaScript, y tu navegador lo tiene apagado. Los datos originales están en el <a href="https://sih.conagua.gob.mx/">Sistema de Información Hidrológica de Conagua</a>.</p></noscript>
+
+    <div id="escenario" class="escenario" aria-busy="true">
+      <!-- El terreno: en celular, una fotografía con las columnas dibujadas encima; en pantallas anchas o al pedirlo, el mapa en vivo -->
+      <div class="terreno">
+        <picture><source media="(min-width: 600px)" srcset="/escena/terreno-ancho.webp" width="768" height="560"><img src="/escena/terreno.webp" alt="" width="390" height="430" fetchpriority="high"></picture>
+        <svg id="columnas" class="columnas" aria-hidden="true"></svg>
+        <div id="mapa"></div>
+        <canvas id="resplandor" class="resplandor" width="1" height="1" aria-hidden="true"></canvas>
+        <div class="velo-escena" aria-hidden="true"></div>
+        <div id="rotulos" class="rotulos" aria-hidden="true"></div>
+        <button id="encender" class="encender sc-boton sc-boton--secundario" type="button"><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#relieve"/></svg>Explorar en 3D</button>
+      </div>
+
+      <div id="avisos" class="avisos"></div>
+
+      <!-- Mientras llegan los datos, la portada ya mide lo que va a medir: nada brinca -->
+      <div id="portada" class="portada">
+        <h1 id="titulo">Las presas de Sonora guardan <span class="sc-esqueleto" aria-hidden="true"></span> millones de m³</h1>
+        <div id="resumen" class="resumen"><p class="resumen-espera" aria-hidden="true"><span class="sc-esqueleto"></span><span class="sc-esqueleto"></span><span class="sc-esqueleto"></span></p></div>
+      </div>
+
+      <p class="fecha-grande" aria-hidden="true"><strong id="fecha-anio"></strong><span id="fecha-dia"></span></p>
+
+      <div class="buscador sc-cristal">
+        <svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#buscar"/></svg>
+        <label for="buscar" class="sc-solo-lector">Buscar una presa, una cuenca o quién usa el agua</label>
+        <select id="buscar" disabled><option value="">Presa, cuenca o ciudad</option></select>
+      </div>
+
+      <section id="panel" class="panel sc-cristal sc-cristal--lectura" aria-labelledby="t-presas">
+        <h2 id="t-presas">Presas</h2>
+        <p id="panel-nota" class="panel-nota">Qué tan llena está cada una y cuánto cambió en 7 días, en millones de m³.</p>
+        <div id="lista" class="lista"><div class="lista-espera" aria-hidden="true"></div></div>
+      </section>
+
+      <div id="timon" class="timon sc-cristal" role="group" aria-label="Controles del mapa">
+        <button id="acercar" class="sc-boton sc-boton--icono" type="button" aria-label="Acercar" title="Acercar"><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#mas"/></svg></button>
+        <button id="alejar" class="sc-boton sc-boton--icono" type="button" aria-label="Alejar" title="Alejar"><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#menos"/></svg></button>
+        <button id="plano" class="sc-boton sc-boton--icono" type="button" aria-label="Ver desde arriba" title="Ver desde arriba" aria-pressed="false"><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#plano"/></svg></button>
+        <button id="inicio" class="sc-boton sc-boton--icono" type="button" aria-label="Ver todo Sonora" title="Ver todo Sonora"><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#norte"/></svg></button>
+      </div>
+
+      <!-- La línea del tiempo. En celular app.js la lleva debajo de «Qué cambió esta semana» -->
+      <section id="consola" class="consola sc-cristal" aria-labelledby="t-tiempo">
+        <h2 id="t-tiempo" class="consola-titulo">Línea del tiempo</h2>
+        <button id="reproducir" class="reproducir" type="button" aria-label="Reproducir desde 1991" disabled><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#reproducir"/></svg></button>
+        <p class="consola-fecha"><strong id="tiempo-fecha">Hoy</strong><span id="tiempo-nota">De 1991 a hoy, semana por semana</span></p>
+        <div class="pista">
+          <label for="tiempo" class="sc-solo-lector">Semana que se muestra</label>
+          <input id="tiempo" type="range" min="0" max="1" value="1" step="1" disabled>
+          <div id="tiempo-anios" class="pista-anios" aria-hidden="true"></div>
+        </div>
+        <button id="volver" class="sc-boton sc-boton--secundario sc-boton--compacto" type="button" hidden>Volver a hoy</button>
+        <ul class="sc-leyenda consola-leyenda" aria-label="Cómo leer una columna">
+          <li><i class="sc-muestra sc-muestra--agua"></i>Agua</li>
+          <li><i class="sc-muestra sc-muestra--falta"></i>Lo que falta para llenarse</li>
+          <li><i class="sc-muestra sc-muestra--tipico"></i>Lo típico de la fecha</li>
+        </ul>
+      </section>
+
+      <p class="creditos">Terreno: NASA y <a href="/metodo/">otras fuentes</a>. Ríos: © OpenStreetMap. Contorno: INEGI.</p>
+
+      <dialog id="expediente" class="sc-hoja sc-cristal sc-cristal--lectura" aria-labelledby="expediente-titulo"></dialog>
+    </div>
+
+    <div class="lectura">
+      <section id="semana" aria-labelledby="t-semana">
+        <h2 id="t-semana">Qué cambió esta semana</h2>
+        <div id="movimientos" class="movimientos"></div>
+      </section>
+
+      <section id="ciudad" class="ciudad" aria-labelledby="t-ciudad">
+        <h2 id="t-ciudad" tabindex="-1">De dónde viene tu agua</h2>
+        <p>Elige dónde vives y mira de qué presas o pozos sale, quién lo dijo y cómo están hoy. BATUC no predice cortes ni tandeos.</p>
+        <div class="sc-campo ciudad-campo"><label class="sc-campo__etiqueta" for="ciudad-lista">Tu ciudad, distrito de riego o pueblo</label><select id="ciudad-lista" class="sc-campo__control" disabled><option>Hermosillo</option></select></div>
+        <div id="ciudad-fuentes" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="sc-pie">
+    <p>Proyecto independiente, no es un sitio oficial. BATUC no predice cortes ni tandeos y no opina sobre la seguridad de las presas.</p>
+    <p>Datos de Conagua y del Gobierno de Sonora. <a href="/metodo/">De dónde salen y cómo se calculan</a>.</p>
+  </footer>
+</body>
+</html>

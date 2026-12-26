@@ -1,0 +1,15 @@
+{
+  "name": "BATUC, el agua de las presas de Sonora",
+  "short_name": "BATUC",
+  "description": "Cuánta agua tiene cada presa de Sonora, si es normal para la fecha y quién depende de ella. Proyecto independiente, no es un sitio oficial.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080c12",
+  "theme_color": "#080c12",
+  "icons": [
+    { "src": "marca/icono-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "marca/icono-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

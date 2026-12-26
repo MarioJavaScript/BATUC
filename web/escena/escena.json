@@ -1,0 +1,91 @@
+{
+ "que_es": "Fondo del mapa. No es un dato: ninguna cifra de la página sale de aquí",
+ "esquinas": [
+  [
+   -116.015625,
+   33.137551
+  ],
+  [
+   -107.578125,
+   33.137551
+  ],
+  [
+   -107.578125,
+   25.799891
+  ],
+  [
+   -116.015625,
+   25.799891
+  ]
+ ],
+ "versiones": [
+  {
+   "archivo": "noche-3072.webp",
+   "ancho": 3072,
+   "alto": 3072,
+   "bytes": 536318,
+   "sha256": "d908548590115a90e8a1058c88fe528c81b5431c3e6647d0529c0438faceb6e7"
+  },
+  {
+   "archivo": "noche-1600.webp",
+   "ancho": 1600,
+   "alto": 1600,
+   "bytes": 182542,
+   "sha256": "bad24e503fdc3c0b76d258ae2d506894ceb0bec96af618f77f48218d69ed335b"
+  }
+ ],
+ "rios": {
+  "archivo": "rios.geojson",
+  "bytes": 97563,
+  "sha256": "1203d47cc7f3fa5c40d12c3921a0cd06584396b4167174d569d5ae1cfbd3e7a8"
+ },
+ "contorno": {
+  "archivo": "sonora.geojson",
+  "bytes": 43916,
+  "sha256": "a061b833693e1ed8b0770963777ccc3b3c414d2770f617547c03047737322c2f"
+ },
+ "fuentes": [
+  {
+   "insumo": "Imagen de satélite",
+   "archivo": "terra_mosaico.png",
+   "quien": "NASA GIBS, MODIS Terra, color corregido",
+   "fecha": "2026-05-06",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2026-05-06/GoogleMapsCompatible_Level9/9/{y}/{x}.jpg",
+   "licencia": "Uso libre con reconocimiento"
+  },
+  {
+   "insumo": "Luces nocturnas",
+   "archivo": "noche_mosaico.png",
+   "quien": "NASA GIBS, VIIRS Black Marble",
+   "fecha": "2016-01-01",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/8/{y}/{x}.png",
+   "licencia": "Uso libre con reconocimiento"
+  },
+  {
+   "insumo": "Relieve",
+   "archivo": "dem/9_{x}_{y}.png",
+   "quien": "Terrain Tiles, en AWS. Origen: INEGI, Relieve continental, 2016; USGS, 3DEP, GMTED2010 y SRTM; NOAA, ETOPO1",
+   "fecha": null,
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/{x}/{y}.png",
+   "licencia": "Con reconocimiento: https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+  },
+  {
+   "insumo": "Ríos",
+   "archivo": "rios_osm.json",
+   "quien": "Colaboradores de OpenStreetMap",
+   "fecha": "2026-12-25",
+   "url": "https://overpass-api.de/api/interpreter",
+   "consulta": "[out:json];(way[\"waterway\"=\"river\"][\"name\"](25.8,-115.6,33.0,-107.6););out geom tags;",
+   "licencia": "ODbL 1.0: https://www.openstreetmap.org/copyright"
+  },
+  {
+   "insumo": "Contorno del estado",
+   "archivo": "sonora_inegi.geojson",
+   "quien": "INEGI, Marco Geoestadístico",
+   "fecha": "2025-12",
+   "url": "https://gaia.inegi.org.mx/wscatgeo/v2/geo/mgee/26",
+   "licencia": "Términos de libre uso de la información del INEGI"
+  }
+ ],
+ "generado": "2026-12-25"
+}

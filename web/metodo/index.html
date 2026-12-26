@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Método de BATUC: de dónde sale cada número</title>
+  <meta name="description" content="Qué datos usa BATUC, cómo calcula lo normal y la proyección de cada presa de Sonora, qué tanto ha acertado y qué no puede decir.">
+  <meta name="theme-color" content="#080c12">
+  <link rel="icon" href="/marca/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/marca/icono-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/vendor/archivo/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/compartido/tokens.css">
+  <link rel="stylesheet" href="/compartido/componentes.css">
+  <link rel="stylesheet" href="/lectura.css">
+  <script type="module" src="/metodo/metodo.js"></script>
+</head>
+<body class="tema-agua">
+  <a class="sc-saltar" href="#contenido">Saltar al contenido</a>
+  <header class="sc-barra">
+    <a class="sc-barra__marca" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/marca/logo.svg#torre"/></svg>BATUC</a>
+    <nav aria-label="Secciones"><ul class="sc-barra__nav">
+      <li><a href="/">Presas</a></li>
+      <li><a href="/#ciudad=hermosillo">Mi ciudad</a></li>
+      <li><a href="/reporte/">Reporte</a></li>
+      <li><a href="/metodo/" aria-current="page">Método</a></li>
+    </ul></nav>
+  </header>
+
+  <main id="contenido" class="pagina metodo" tabindex="-1">
+    <header class="cabeza">
+      <h1>De dónde sale cada número</h1>
+      <p class="entrada">Qué datos usamos, cómo hacemos las cuentas y qué no podemos decir. Está escrito para cualquiera. Si quieres revisarlo a fondo, abre los detalles de cada parte.</p>
+      <noscript><style>.sc-esqueleto { display: none; }</style><p class="entrada">Las fechas y los resultados del día necesitan JavaScript, y tu navegador lo tiene apagado. Lo demás se lee igual.</p></noscript>
+    </header>
+
+    <nav class="indice" aria-labelledby="t-indice">
+      <p id="t-indice">En esta página</p>
+      <ul id="indice">
+        <li><a href="#datos">De dónde salen los datos</a></li>
+        <li><a href="#porcentaje">Volumen y porcentaje</a></li>
+        <li><a href="#normal">Qué quiere decir normal</a></li>
+        <li><a href="#proyeccion">Cómo se hace la proyección</a></li>
+        <li><a href="#limites">Qué no afirma BATUC</a></li>
+        <li><a href="#fallas">Qué pasa si algo falla</a></li>
+        <li><a href="#glosario">Glosario</a></li>
+        <li><a href="#creditos">Créditos y licencias</a></li>
+      </ul>
+    </nav>
+
+    <div class="texto">
+      <section id="datos">
+        <h2>De dónde salen los datos</h2>
+        <p class="clave">Todo viene de fuentes públicas: la Comisión Nacional del Agua (Conagua) y el Gobierno de Sonora. BATUC no mide las presas: junta lo que ellos publican, lo revisa y guarda cada archivo tal como llegó.</p>
+        <p>Para cada presa gana la lectura más nueva. Si dos fuentes traen la misma fecha, se usa la que va primero en esta lista.</p>
+        <div id="vivo-fuentes" tabindex="-1" aria-busy="true"></div>
+        <ol class="fuentes">
+          <li data-fuente="ocno">
+            <div>
+              <h3><a href="https://www.gob.mx/conagua/acciones-y-programas/noroeste">Boletín del Organismo de Cuenca Noroeste</a></h3>
+              <p>De Conagua. Una hoja en PDF con la tabla de presas. Es la única que sigue trayendo Bicentenario y sirve para comprobar las demás.</p>
+            </div>
+            <dl><dt>Cada cuándo</dt><dd>Cuando Conagua publica uno nuevo</dd><dt>Última lectura</dt><dd data-vivo><span class="sc-esqueleto"></span></dd><dt>Última descarga</dt><dd data-vivo><span class="sc-esqueleto"></span></dd></dl>
+          </li>
+          <li data-fuente="sih">
+            <div>
+              <h3><a href="https://sih.conagua.gob.mx/basedatos/Presas/">Sistema de Información Hidrológica (SIH)</a></h3>
+              <p>De Conagua. La fuente principal del nivel de hoy. Trae nueve presas: todas menos Bicentenario.</p>
+            </div>
+            <dl><dt>Cada cuándo</dt><dd>Una lectura al día</dd><dt>Última lectura</dt><dd data-vivo><span class="sc-esqueleto"></span></dd><dt>Última descarga</dt><dd data-vivo><span class="sc-esqueleto"></span></dd></dl>
+          </li>
+          <li data-fuente="sonora">
+            <div>
+              <h3><a href="https://datos.sonora.gob.mx/dataset/ee8f639f-5e89-46ae-93b9-934b05fc6233">Datos abiertos de Sonora</a></h3>
+              <p>Del Gobierno de Sonora. La historia más larga, desde 1941. Falta la década de 1960: ese archivo da error en el propio portal.</p>
+            </div>
+            <dl><dt>Cada cuándo</dt><dd>Es historia, ya no trae lecturas nuevas</dd><dt>Última lectura</dt><dd data-vivo><span class="sc-esqueleto"></span></dd><dt>Última descarga</dt><dd data-vivo><span class="sc-esqueleto"></span></dd></dl>
+          </li>
+          <li data-fuente="sina">
+            <div>
+              <h3><a href="https://github.com/Exmachia/Sinagua">SINA, el histórico nacional</a></h3>
+              <p>De Conagua, en la copia que guarda Sinagua. Completa la historia donde no llega la de Sonora.</p>
+            </div>
+            <dl><dt>Cada cuándo</dt><dd>Es historia, se detuvo en abril de 2025</dd><dt>Última lectura</dt><dd data-vivo><span class="sc-esqueleto"></span></dd><dt>Última descarga</dt><dd data-vivo><span class="sc-esqueleto"></span></dd></dl>
+          </li>
+          <li data-fuente="sinagua">
+            <div>
+              <h3><a href="https://www.sinagua.org">Sinagua</a></h3>
+              <p>Un proyecto ciudadano que publica los datos de Conagua ya procesados. Es el respaldo si el SIH deja de abrir.</p>
+            </div>
+            <dl><dt>Cada cuándo</dt><dd>Una lectura por semana</dd><dt>Última lectura</dt><dd data-vivo><span class="sc-esqueleto"></span></dd><dt>Última descarga</dt><dd data-vivo><span class="sc-esqueleto"></span></dd></dl>
+          </li>
+          <li data-fuente="sinagua_pct">
+            <div>
+              <h3>Sinagua, a partir del porcentaje</h3>
+              <p>Para las semanas en que solo se publicó el porcentaje. El volumen se calcula de regreso, y el archivo que descargas lo dice.</p>
+            </div>
+            <dl><dt>Cada cuándo</dt><dd>Una lectura por semana</dd><dt>Última lectura</dt><dd data-vivo><span class="sc-esqueleto"></span></dd><dt>Última descarga</dt><dd data-vivo><span class="sc-esqueleto"></span></dd></dl>
+          </li>
+        </ol>
+        <p>El SIH abre para unos programas y para otros no. Si un día nos rechaza, lo anotamos, no insistimos y usamos los respaldos.</p>
+        <details class="detalles">
+          <summary><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#abajo"/></svg>Detalles: qué tanto coinciden las fuentes</summary>
+          <ul>
+            <li>Se compararon el 25 de diciembre de 2026, en las fechas que tienen en común. Dos lecturas coinciden si difieren en menos de 0.1% de la capacidad.</li>
+            <li>SIH y Sonora, ocho presas: coinciden de 99.8 a 99.9% de las veces, en más de 11 mil fechas por presa.</li>
+            <li>Sonora y SINA: de 99.5 a 99.9%. En El Novillo, 96.9%, por un error del SINA que se explica <a href="#fallas">más abajo</a>.</li>
+            <li>SIH y boletín: en las 38 fechas revisadas de siete presas. En Santa Teresa, en 37.</li>
+            <li>Hasta septiembre de 2024 se usa una lectura por semana, la del miércoles; desde entonces, una al día. Dique 10 va al día desde 2014 y Bicentenario solo tiene las fechas de los boletines.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="porcentaje">
+        <h2>Volumen y porcentaje</h2>
+        <p class="clave">El dato principal es el volumen: cuánta agua hay guardada, en millones de metros cúbicos (m³). El porcentaje dice qué tan llena está la presa.</p>
+        <p>Para sacarlo se divide el volumen entre la capacidad ordinaria, que es hasta donde se llena la presa en operación normal. Cada presa tiene una sola capacidad en BATUC y se usa para todos los años. Así, si el porcentaje cambia, es porque cambió el agua.</p>
+        <p>Una presa puede pasar de 100%: arriba de la capacidad ordinaria queda un espacio para las crecidas. <span id="vivo-capacidad"></span></p>
+
+        <h3 id="prensa">Por qué puede no coincidir con la prensa</h3>
+        <p>El 19 de noviembre de 2026, <a href="https://www.meganoticias.mx/obregon-navojoa/noticia/presa-del-oviachic-llega-al-30-y-presas-de-sonora-al-40/790180">un reporte de prensa</a> puso a El Novillo en 1,358.4 millones de m³ y 45%. Con la capacidad del catálogo de Conagua, ese mismo volumen es 48%.</p>
+        <figure class="misma">
+          <div><p><strong>45%</strong> según el reporte</p><span class="nivel nivel--grande" style="--lleno: 45" aria-hidden="true"></span></div>
+          <div><p><strong>48%</strong> con la capacidad del catálogo</p><span class="nivel nivel--grande" style="--lleno: 48; width: calc(100% * 45 / 48)" aria-hidden="true"></span></div>
+          <figcaption>Es la misma agua contra dos tamaños de presa. Por eso el volumen va primero y el porcentaje dice con qué capacidad se calculó.</figcaption>
+        </figure>
+        <details class="detalles">
+          <summary><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#abajo"/></svg>Detalles: capacidad, cambios y totales</summary>
+          <ul>
+            <li>La capacidad es la del catálogo del SINA, de Conagua. Bicentenario no está ahí y usa la del boletín.</li>
+            <li>El SINA cambió varias veces la suya: Mocúzari aparece con 950, 1,040 y 1,200 millones de m³. Por eso no copiamos porcentajes ajenos.</li>
+            <li>El cambio en 7 días se mide contra la lectura más cercana a esa fecha, con hasta 3 días de diferencia. En 30 días y en un año se aceptan hasta 7. Siempre se dice qué fecha se usó.</li>
+            <li>El total de una cuenca suma la última lectura de cada presa, si no es más de 7 días anterior a la más nueva del grupo.</li>
+            <li>Para comparar un total con lo normal solo cuentan las presas con 20 años o más de historia, siempre las mismas. Si entraran presas nuevas, el total subiría sin que lloviera.</li>
+            <li>Las cuentas se comprueban con un segundo programa, escrito aparte y en otro lenguaje. Los dos deben dar lo mismo.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="normal">
+        <h2>Qué quiere decir normal</h2>
+        <p class="clave">Cada presa se compara con ella misma: cuánta agua tuvo en esta fecha, cada año desde 1991.</p>
+        <figure>
+          <div class="dibujo partes" aria-hidden="true">
+            <b style="--x: 13">Agua que hay hoy</b>
+            <b style="--x: 50">Lo típico para la fecha</b>
+            <b style="--x: 85">Lo que falta para llenarse</b>
+            <span class="nivel nivel--grande" style="--lleno: 26; --usual: 50"><i class="nivel-zona" style="--desde: 34; --hasta: 71"></i></span>
+            <b class="abajo" style="--x: 52.5">Zona normal</b>
+          </div>
+          <figcaption>Dibujo de ejemplo. De orilla a orilla es la capacidad ordinaria, y el azul es el agua que hay.</figcaption>
+        </figure>
+        <dl class="terminos">
+          <div><dt>Lo típico</dt><dd>La raya. La mitad de los años hubo más agua en esta fecha y la otra mitad, menos.</dd></div>
+          <div><dt>Zona normal</dt><dd>La llave de abajo. Ahí cayó la mitad de los años; quedan fuera los más secos y los más llenos.</dd></div>
+        </dl>
+        <p>Hacen falta al menos cinco años para comparar. Si no los hay, lo decimos. <span id="vivo-sin-historia"></span></p>
+
+        <h3>Cómo lo decimos con palabras</h3>
+        <dl class="terminos">
+          <div><dt>Dentro de lo normal</dt><dd>El nivel cae en la zona normal.</dd></div>
+          <div><dt>Por debajo o por encima</dt><dd>Se sale de la zona, pero uno de cada diez años, o más, ha estado todavía más bajo o más alto.</dd></div>
+          <div><dt>Muy por debajo</dt><dd>Hay menos agua que en nueve de cada diez años.</dd></div>
+          <div><dt>Muy por encima</dt><dd>Hay más agua que en nueve de cada diez años.</dd></div>
+        </dl>
+
+        <h3>Normal no quiere decir bien</h3>
+        <div id="vivo-ejemplo" tabindex="-1" class="ejemplo" aria-busy="true"><span class="sc-esqueleto"></span><span class="sc-esqueleto"></span></div>
+        <p>Normal quiere decir parecido a otros años, no que haya agua suficiente. Por eso siempre van juntos el nivel y la comparación.</p>
+        <details class="detalles">
+          <summary><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#abajo"/></svg>Detalles: cómo se compara</summary>
+          <ul>
+            <li>De cada año anterior se toma la lectura más cercana al mismo día y mes, a no más de 7 días. El año en curso no cuenta.</li>
+            <li>Lo típico es la mediana. La zona normal va del percentil 25 al 75, con interpolación lineal.</li>
+            <li>«Muy por debajo» empieza abajo del percentil 10 y «muy por encima», arriba del 90.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="proyeccion">
+        <h2>Cómo se hace la proyección</h2>
+        <p class="clave">La pregunta es una sola: si desde el nivel de hoy pasara lo mismo que en estas fechas de otros años, ¿dónde quedaría la presa en 4 y en 12 semanas?</p>
+        <figure>
+          <div class="dibujo abanico" aria-hidden="true">
+            <svg viewBox="0 0 12 200" preserveAspectRatio="none">
+              <path class="abanico-rango" d="M0 100 4 88 12 59V142L4 119Z"/>
+              <path class="abanico-anios" d="M0 100 1 102 2 105 3 86 4 88 5 90 6 94 7 64 8 50 9 53 10 54 11 57 12 59M0 100 1 101 2 91 3 92 4 95 5 96 6 74 7 63 8 64 9 67 10 68 11 69 12 70M0 100 1 103 2 105 3 107 4 100 5 102 6 104 7 107 8 110 9 80 10 82 11 85 12 88M0 100 1 102 2 104 3 100 4 101 5 91 6 93 7 95 8 96 9 97 10 89 11 92 12 94M0 100 1 103 2 105 3 107 4 110 5 112 6 100 7 103 8 106 9 108 10 111 11 112 12 115M0 100 1 104 2 108 3 112 4 115 5 118 6 122 7 123 8 108 9 111 10 113 11 115 12 119M0 100 1 102 2 105 3 104 4 108 5 111 6 114 7 117 8 122 9 126 10 131 11 130 12 133M0 100 1 104 2 110 3 116 4 119 5 116 6 119 7 123 8 127 9 132 10 135 11 138 12 142"/>
+              <path class="abanico-fuera" d="M0 100 1 103 2 87 3 62 4 46 5 49 6 52 7 53 8 12 9 14 10 17 11 19 12 21M0 100 1 106 2 114 3 124 4 133 5 140 6 148 7 156 8 160 9 168 10 177 11 187 12 196"/>
+              <path class="abanico-plazo" d="M4 88V119M12 59V142"/>
+            </svg>
+            <b style="--x: 0">Hoy</b><b style="--x: 33.3">4 semanas</b><b style="--x: 100">12 semanas</b><b class="arriba" style="--x: 100">Rango</b>
+          </div>
+          <figcaption>Dibujo de ejemplo, no son datos de una presa. Cada línea es un año anterior, puesto a empezar desde el nivel de hoy. El rango deja fuera los más extremos.</figcaption>
+        </figure>
+        <ol class="puntos">
+          <li>De cada año desde 1991 se toma cuánto subió o bajó la presa entre este mismo día y 4 semanas después. Lo mismo para 12 semanas.</li>
+          <li>Cada cambio se suma al nivel de hoy. El resultado no puede ser menor que cero ni pasar de la capacidad máxima.</li>
+          <li>El de en medio es el centro. El rango deja fuera uno de cada diez años por abajo y uno de cada diez por arriba.</li>
+          <li>Al final el rango se ensancha o se angosta, según cuánto falló el propio método antes de esa fecha, para que acierte 8 de cada 10 veces.</li>
+        </ol>
+        <p>Nunca damos un número solo. En la ficha de cada presa, en «¿Qué puede pasar?», siempre van el rango, cuánto se equivoca y cuántas veces acertó.</p>
+
+        <h3>Cómo la probamos</h3>
+        <p>Repetimos el ejercicio para cada miércoles desde enero de 2010, usando solo lo que se sabía ese día, y lo comparamos con lo que pasó después. Una presa muestra proyección si cumple tres cosas, escritas antes de ver los resultados:</p>
+        <ul class="puntos">
+          <li>El rango acertó entre 75 y 85 de cada 100 veces, a 4 y a 12 semanas. Menos es fallar; más es un rango tan ancho que ya no dice nada.</li>
+          <li>Se equivoca menos que quien diga «se queda igual que hoy», también en los dos plazos.</li>
+          <li>A 12 semanas se equivoca 15 puntos o menos, en promedio. Un punto es 1% de la capacidad.</li>
+        </ul>
+        <p>La regla no se mueve para que entren más presas. La prueba se repite cada vez que llegan lecturas, así que una presa puede entrar o salir. Punta de Agua queda fuera aunque la cumpla: es una presa chica y su nivel cambia demasiado.</p>
+
+        <h3 id="resultados">Cómo le fue a cada presa</h3>
+        <dl class="terminos terminos--chicos">
+          <div><dt>Acertó</dt><dd>De cada 100 veces, en cuántas cayó dentro del rango lo que pasó.</dd></div>
+          <div><dt>Se equivocó</dt><dd>A cuántos puntos quedó el centro del rango de lo que pasó, en promedio.</dd></div>
+          <div><dt>Si nada cambiara</dt><dd>Cuántos puntos se habría equivocado quien dijera «se queda igual que hoy».</dd></div>
+          <div><dt>Sin ajustar</dt><dd>Cuánto acertaba el rango antes de ensancharlo o angostarlo.</dd></div>
+        </dl>
+        <div id="vivo-pruebas" tabindex="-1" aria-busy="true"><span class="sc-esqueleto" style="height: 24rem"></span></div>
+
+        <h3>Lo que esta cuenta no sabe</h3>
+        <ul class="puntos">
+          <li>Si va a llover, ni qué va a decidir quien opera la presa. Solo supone que lo que viene se parece a algún año pasado.</li>
+          <li>Qué pasa en un año como nunca antes. La historia empieza en 1991 y son pocos años para los extremos.</li>
+        </ul>
+
+        <h3>¿Y si se repite un año?</h3>
+        <p>En la ficha de cada presa puedes elegir un año pasado. Se toman los cambios que siguieron a este mismo día de ese año, semana por semana, y se suman al nivel de hoy. Es un supuesto para explorar, no un pronóstico.</p>
+        <p>Si la cuenta baja de cero o pasa de la capacidad máxima, se detiene en esa semana. Suele pasar con años que empezaron mucho más llenos que hoy, y no quiere decir que la presa se vaciaría: quiere decir que ese año no se puede repetir desde el nivel de hoy.</p>
+        <details class="detalles">
+          <summary><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#abajo"/></svg>Detalles: el rango y su prueba</summary>
+          <ul>
+            <li>El centro es la mediana de los niveles que resultan y el rango parte de los percentiles 10 y 90. Hacen falta al menos 10 años.</li>
+            <li>Cada lado del rango se multiplica por un factor: el percentil 80 de cuántas veces había que estirarlo para alcanzar lo que pasó. Solo cuentan los errores ya conocidos en esa fecha. Si el rango sobraba, el factor es menor que 1.</li>
+            <li>El error es la distancia promedio entre el centro y lo que pasó, sin importar si quedó arriba o abajo.</li>
+            <li>Las fechas de la prueba van de semana en semana y se enciman: una misma sequía aparece en muchas. Cientos de fechas no son cientos de casos distintos.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="limites">
+        <h2>Qué no afirma BATUC</h2>
+        <ul class="limites">
+          <li><strong>No predice tandeos ni cortes de agua.</strong></li>
+          <li><strong>No opina sobre la seguridad de una presa.</strong> Tampoco sustituye los avisos de Conagua o de Protección Civil.</li>
+          <li><strong>No dice «quedan X días de agua».</strong> Para eso falta saber cuánta se saca, cuánta se evapora y cuánta del fondo no se puede aprovechar.</li>
+          <li><strong>No inventa datos.</strong> Si no hay lectura, se ve el hueco.</li>
+        </ul>
+        <p>Es un proyecto independiente, no un sitio oficial. Todos los años y todos los gobiernos se muestran con el mismo formato, sin opiniones.</p>
+      </section>
+
+      <section id="fallas">
+        <h2>Qué pasa si algo falla</h2>
+        <p class="clave">Los datos llegan con errores, y a veces no llegan. Esto hacemos, y así va la cuenta.</p>
+        <div id="vivo-fallas" tabindex="-1" aria-busy="true"></div>
+        <ul class="fallas">
+          <li>
+            <svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#reloj"/></svg>
+            <h3>Dato viejo</h3>
+            <p>Cada lectura lleva su fecha. Con más de 3 días sale un aviso amarillo y con más de 7, uno rojo. Si una descarga falla, se queda la última lectura buena.</p>
+            <div id="vivo-viejas" class="vivo"><span class="sc-esqueleto"></span></div>
+          </li>
+          <li>
+            <svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#error"/></svg>
+            <h3>Valor imposible</h3>
+            <p>Un volumen negativo, o más de 5% arriba de la capacidad máxima, no puede ser cierto. Se aparta con su motivo y no entra a ninguna cuenta.</p>
+            <div id="vivo-apartadas" class="vivo"><span class="sc-esqueleto"></span></div>
+          </li>
+          <li>
+            <svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#alerta"/></svg>
+            <h3>Salto raro</h3>
+            <p>Si una presa cambia más de 20 puntos de una lectura a la siguiente y luego se regresa, la lectura se marca como dudosa. No se borra: las presas chicas sí suben así con una tormenta.</p>
+            <div id="vivo-dudosas" class="vivo"><span class="sc-esqueleto"></span></div>
+          </li>
+          <li>
+            <svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#info"/></svg>
+            <h3>Fuentes que no coinciden</h3>
+            <p>Si dos fuentes difieren más de 1% de la capacidad para la misma presa y fecha, se anota y se usa la que va primero en <a href="#datos">la lista de fuentes</a>.</p>
+            <div id="vivo-diferencias" class="vivo"><span class="sc-esqueleto"></span></div>
+            <p class="nota">En El Novillo casi todas son un error conocido: de julio de 2020 a junio de 2021, el SINA reportó de menos justo el agua del fondo que no se puede sacar. Ahí se usa la serie de Sonora, que es continua.</p>
+          </li>
+          <li>
+            <svg class="sc-icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3.6 5.8"/></svg>
+            <h3>Hueco</h3>
+            <p>Si faltan lecturas, la línea de la gráfica se corta. No se rellena con promedios ni con el último valor.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="glosario">
+        <h2>Glosario</h2>
+        <dl class="terminos">
+          <div><dt>Millón de m³</dt><dd>Un metro cúbico son mil litros. Una alberca olímpica de 50 por 25 metros y 2 de hondo guarda 2,500 m³. Un millón entre 2,500 son 400: con un millón de m³ se llenan 400 albercas.</dd></div>
+          <div><dt>Capacidad ordinaria</dt><dd>Hasta dónde se llena una presa en operación normal. Contra ella se calcula el porcentaje. En los documentos técnicos aparece como NAMO.</dd></div>
+          <div><dt>Capacidad máxima</dt><dd>Lo más que puede guardar durante una crecida. En los documentos técnicos, NAME.</dd></div>
+          <div><dt>Mediana</dt><dd>El valor de en medio. Si formas los años del más seco al más lleno, la mitad queda de un lado y la mitad del otro. Aquí le decimos «lo típico».</dd></div>
+          <div><dt>Punto</dt><dd>La diferencia entre dos porcentajes. Una presa que pasa de 40% a 35% bajó 5 puntos.</dd></div>
+          <div><dt>Cuenca</dt><dd>Todo el terreno que escurre hacia un mismo río. El agua que corre por ahí alimenta las presas de ese río.</dd></div>
+          <div><dt>Distrito de riego</dt><dd>Una zona de cultivo con nombre y número oficial, que recibe el agua por canales. El 041, Río Yaqui, es uno.</dd></div>
+          <div><dt>Obra de toma</dt><dd>La estructura por donde se saca el agua de la presa, para regar, para una ciudad o para generar electricidad.</dd></div>
+          <div><dt>Evaporación</dt><dd>El agua que el calor se lleva al aire. Baja el nivel aunque nadie la saque.</dd></div>
+        </dl>
+      </section>
+
+      <section id="creditos">
+        <h2>Créditos y licencias</h2>
+        <dl class="terminos">
+          <div><dt>Datos de presas</dt><dd>Comisión Nacional del Agua (Conagua) y Gobierno del Estado de Sonora, <a href="https://datos.sonora.gob.mx/dataset/ee8f639f-5e89-46ae-93b9-934b05fc6233">con licencia CC-BY</a>.</dd></div>
+          <div><dt>Copia procesada</dt><dd><a href="https://github.com/Exmachia/Sinagua">Sinagua</a>, código con licencia MIT.</dd></div>
+          <div><dt>Diseño y motor 3D</dt><dd>Basados en <a href="https://github.com/elproshaitron-stack/SunCity">SunCity</a> 2.0.0.</dd></div>
+          <div><dt>Mapa</dt><dd>MapLibre GL JS, <a href="/vendor/maplibre/LICENSE.txt">licencia BSD de 3 cláusulas</a>.</dd></div>
+          <div><dt>Letra</dt><dd>Archivo, <a href="/vendor/archivo/OFL-archivo.txt">licencia SIL OFL 1.1</a>.</dd></div>
+          <div><dt>Imagen de satélite</dt><dd>NASA GIBS: MODIS Terra y, para las luces de noche, VIIRS Black Marble.</dd></div>
+          <div><dt>Relieve</dt><dd><a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>, en AWS.</dd></div>
+          <div><dt>Ríos</dt><dd>© <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>, licencia ODbL.</dd></div>
+          <div><dt>Contorno del estado</dt><dd>INEGI, Marco Geoestadístico.</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <footer class="sc-pie">
+    <p>Proyecto independiente, no es un sitio oficial. BATUC no predice cortes ni tandeos y no opina sobre la seguridad de las presas.</p>
+    <p><a href="#contenido">Volver al inicio de la página</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reporte semanal de BATUC, las presas de Sonora</title>
+  <meta name="description" content="Dos páginas en PDF con el estado de las presas de Sonora, para una junta o un boletín. Se hace cada semana.">
+  <meta name="theme-color" content="#080c12">
+  <link rel="icon" href="/marca/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/marca/icono-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/vendor/archivo/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/compartido/tokens.css">
+  <link rel="stylesheet" href="/compartido/componentes.css">
+  <link rel="stylesheet" href="/lectura.css">
+  <script type="module" src="/reporte/reporte.js"></script>
+</head>
+<body class="tema-agua">
+  <a class="sc-saltar" href="#contenido">Saltar al contenido</a>
+  <header class="sc-barra">
+    <a class="sc-barra__marca" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/marca/logo.svg#torre"/></svg>BATUC</a>
+    <nav aria-label="Secciones"><ul class="sc-barra__nav">
+      <li><a href="/">Presas</a></li>
+      <li><a href="/#ciudad=hermosillo">Mi ciudad</a></li>
+      <li><a href="/reporte/" aria-current="page">Reporte</a></li>
+      <li><a href="/metodo/">Método</a></li>
+    </ul></nav>
+  </header>
+
+  <main id="contenido" class="pagina reporte" tabindex="-1">
+    <header class="cabeza">
+      <h1>Reporte semanal</h1>
+      <p class="entrada">Dos páginas con el estado de las presas, para una junta o un boletín. Se hace cada semana.</p>
+      <noscript><style>.sc-esqueleto { display: none; }</style><p class="entrada">Para ver aquí sus páginas hace falta JavaScript, y tu navegador lo tiene apagado. También puedes <a href="/reportes/ultimo.pdf">abrir el último reporte en PDF</a>.</p></noscript>
+      <div id="bajar" class="bajar" aria-busy="true"><span class="sc-esqueleto"></span><span class="sc-esqueleto"></span></div>
+      <p class="nota">Los mismos números, al día y presa por presa, están en <a href="/">el mapa</a>. De dónde salen y cómo se calculan se explica en <a href="/metodo/">Método</a>.</p>
+    </header>
+    <div id="hojas" class="hojas"><span class="sc-esqueleto"></span><span class="sc-esqueleto"></span></div>
+  </main>
+
+  <dialog id="completa" class="sc-hoja completa" aria-labelledby="t-completa">
+    <header class="sc-hoja__cabeza"><h2 id="t-completa" class="sc-hoja__titulo"></h2><button class="sc-boton sc-boton--icono" type="button" data-cierra aria-label="Cerrar"><svg class="sc-icono" aria-hidden="true"><use href="/compartido/iconos.svg#cerrar"/></svg></button></header>
+    <div id="completa-hoja" class="sc-hoja__cuerpo" role="region" aria-labelledby="t-completa" tabindex="0" autofocus></div>
+  </dialog>
+
+  <footer class="sc-pie">
+    <p>Proyecto independiente, no es un sitio oficial. BATUC no predice cortes ni tandeos y no opina sobre la seguridad de las presas.</p>
+    <p>Datos de Conagua y del Gobierno de Sonora. <a href="/metodo/">De dónde salen y cómo se calculan</a>.</p>
+  </footer>
+</body>
+</html>
