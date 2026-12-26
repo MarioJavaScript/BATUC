@@ -1,0 +1,21 @@
+name: pruebas
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15"
+      - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+      - run: rustup default 1.100.1
+      - run: pip install -r requirements-dev.txt
+      - run: cargo fmt --check
+      - run: cargo clippy --locked -- -D warnings
+      - run: cargo test --locked
+      - run: ruff check
+      - run: ruff format --check
+      - run: pytest
