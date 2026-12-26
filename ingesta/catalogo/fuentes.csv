@@ -1,0 +1,7 @@
+fuente,prioridad,nombre,url,reconstruida
+ocno,1,"Conagua, boletín del Organismo de Cuenca Noroeste",https://www.gob.mx/conagua/acciones-y-programas/noroeste,0
+sih,2,"Conagua, Sistema de Información Hidrológica",https://sih.conagua.gob.mx/basedatos/Presas/,0
+sonora,3,"Gobierno de Sonora, datos abiertos",https://datos.sonora.gob.mx/dataset/ee8f639f-5e89-46ae-93b9-934b05fc6233,0
+sina,4,"Conagua, SINA histórico",https://github.com/Exmachia/Sinagua,0
+sinagua,5,"Conagua, publicado por Sinagua",https://github.com/Exmachia/Sinagua,0
+sinagua_pct,6,"Conagua, publicado por Sinagua; volumen calculado a partir del porcentaje",https://github.com/Exmachia/Sinagua,1

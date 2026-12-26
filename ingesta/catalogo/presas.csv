@@ -1,0 +1,11 @@
+clave,nombre,nombre_oficial,municipio,rio,cuenca,usos,capacidad,capacidad_maxima,latitud,longitud,inicio,fuente_ficha
+AOBSO,Oviáchic,Álvaro Obregón,Cajeme,Yaqui,Yaqui,AP/GH/RI,3023.14,4478.215,27.8225,-109.8925,1952,"Conagua, catálogo del SINA"
+PECSO,El Novillo,Plutarco Elías Calles,Soyopa,Yaqui,Yaqui,GH,2833.07,3511.96,28.976667,-109.642222,1964,"Conagua, catálogo del SINA"
+ARCSO,Mocúzari,Adolfo Ruiz Cortines,Álamos,Mayo,Mayo,AP/GH/RI,1200,1822.141,27.226111,-109.106667,1955,"Conagua, catálogo del SINA"
+LCDSO,La Angostura,Lázaro Cárdenas,Nacozari de García,Bavispe,Yaqui,RI,703.38,1116.46,30.437778,-109.378889,1942,"Conagua, catálogo del SINA"
+BICSO,Bicentenario,Bicentenario (Los Pilares),Álamos,Mayo,Mayo,CA,392.6,465.9,27.42447,-108.87063,,"Conagua, boletín del Organismo de Cuenca Noroeste; ubicación de OpenStreetMap"
+ARLSO,Abelardo L. Rodríguez,Abelardo Rodríguez Luján,Hermosillo,Sonora,Sonora,AP,219.52,284.47,29.076667,-110.92,1948,"Conagua, catálogo del SINA"
+PMOSO,El Molinito,Ing. Rodolfo Félix Valdés,Hermosillo,Sonora,Sonora,AP,121.202,222.47,29.2125,-110.725556,,"Conagua, catálogo del SINA"
+CHTSO,Santa Teresa,Cuauhtémoc,Tubutama,Altar,Altar,RI,41.47,66.33,30.873333,-111.516389,1950,"Conagua, catálogo del SINA"
+AGCSO,Dique 10,Agua Caliente,Cajeme,Canal Alto Oviáchic,Yaqui,RI,37.58,41.16,27.75,-109.887778,,"Conagua, catálogo del SINA"
+IRASO,Punta de Agua,Ignacio R. Alatorre,Guaymas,Mátape,Mátape,RI,16.16,29.69,28.426389,-110.396944,1972,"Conagua, catálogo del SINA"
